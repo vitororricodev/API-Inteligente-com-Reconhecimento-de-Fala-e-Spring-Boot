@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: financeiro-ai
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: ${OPENAI_CHAT_MODEL:gpt-5-mini}
+      audio:
+        transcription:
+          model: ${OPENAI_TRANSCRIPTION_MODEL:gpt-4o-mini-transcribe}
+          language: ${OPENAI_TRANSCRIPTION_LANGUAGE:pt}
+        speech:
+          model: ${OPENAI_TTS_MODEL:gpt-4o-mini-tts}
+          voice: ${OPENAI_TTS_VOICE:alloy}
+          response-format: mp3
+
+app:
+  time-zone: ${APP_TIME_ZONE:America/Bahia}
+
+logging:
+  level:
+    com.projeto.financeiro: INFO
